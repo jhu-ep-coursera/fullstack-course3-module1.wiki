@@ -1,21 +1,19 @@
+# Frequently Asked Questions (FAQs) - Course 3 Module 1
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**
+## Table of Contents
 
-- [Frequently Asked Questions (FAQs) - Course 3 Module 1](#frequently-asked-questions-faqs---course-3-module-1)
-  - [Q: The data directory not found or permission denied](#q-the-data-directory-not-found-or-permission-denied)
-  - [Q: WARNING: soft rlimits too low. Number of files is 256, should be at least 1000](#q-warning-soft-rlimits-too-low-number-of-files-is-256-should-be-at-least-1000)
-  - [Q: mongod waiting for connections on port 27017](#q-mongod-waiting-for-connections-on-port-27017)
-  - [Q: Error connecting to db server: no reachable servers](#q-error-connecting-to-db-server-no-reachable-servers)
-  - [Q: NameError: uninitialized constant Mongo::Client](#q-nameerror-uninitialized-constant-mongoclient)
-  - [Q: Hash Rocket Notation vs. JSON Notation](#q-hash-rocket-notation-vs-json-notation)
+- [Q: The data directory not found or permission denied](#q-the-data-directory-not-found-or-permission-denied)
+- [Q: WARNING: soft rlimits too low. Number of files is 256, should be at least 1000](#q-warning-soft-rlimits-too-low-number-of-files-is-256-should-be-at-least-1000)
+- [Q: mongod waiting for connections on port 27017](#q-mongod-waiting-for-connections-on-port-27017)
+- [Q: Error connecting to db server: no reachable servers](#q-error-connecting-to-db-server-no-reachable-servers)
+- [Q: NameError: uninitialized constant Mongo::Client](#q-nameerror-uninitialized-constant-mongoclient)
+- [Q: Hash Rocket Notation vs. JSON Notation](#q-hash-rocket-notation-vs-json-notation)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Frequently Asked Questions (FAQs) - Course 3 Module 1
-
-
-## Q: The data directory not found or permission denied
+### Q: The data directory not found or permission denied
 
 **A:** Creating the data directory `C:\data\db` (windows) or `/data/db` (linux)
 In windows:
@@ -37,11 +35,11 @@ See also:
 * [mongodb Mongod complains that there is no /data/db folder](http://stackoverflow.com/questions/7948789/mongodb-mongod-complains-that-there-is-no-data-db-folder)
 * [MongoDB Setup - Data Directory Not Found or Permission Denied](http://wesleytsai.io/2015/07/26/mongodb-server-directory-permission-denied/)
 
-[Back To Top](#frequently-asked-questions-faqs---course-3-module-1)
+[Back To Top](#table-of-contents)
 
 -
 
-## Q: WARNING: soft rlimits too low. Number of files is 256, should be at least 1000
+### Q: WARNING: soft rlimits too low. Number of files is 256, should be at least 1000
 
 After installing and running the mongo server,
 ```
@@ -74,11 +72,11 @@ $ ulimit -n 1024
 $ mongod
 ```
 
-[Back To Top](#frequently-asked-questions-faqs---course-3-module-1)
+[Back To Top](#table-of-contents)
 
 -
 
-## Q: mongod waiting for connections on port 27017
+### Q: mongod waiting for connections on port 27017
 
 After doing `mongod` it shows:
 ```shell
@@ -94,11 +92,11 @@ When you start clean, `mongod` should just come and wait for connections. This i
 
 When you start `mongo` then you should see the connection accepted message since this is the client connecting to the database server.
 
-[Back To Top](#frequently-asked-questions-faqs---course-3-module-1)
+[Back To Top](#table-of-contents)
 
 -
 
-## Q: Error connecting to db server: no reachable servers
+### Q: Error connecting to db server: no reachable servers
 
 This error shows up when try to run `mongoimport`:
 
@@ -109,11 +107,11 @@ mongoimport --db test --collection zips --drop --file zips.json
 **A:** This happens if MongoDB Server (`mongod`) is not running.
 In a different terminal, go ahead and start mongod and then do an import.
 
-[Back To Top](#frequently-asked-questions-faqs---course-3-module-1)
+[Back To Top](#table-of-contents)
 
 -
 
-## Q: NameError: uninitialized constant Mongo::Client
+### Q: NameError: uninitialized constant Mongo::Client
 In irb,
 ```ruby
 rb(main):001:0> require 'mongo'
@@ -145,11 +143,11 @@ D, [2016-01-23T09:33:16.963650 #4156] DEBUG -- : MONGODB | Adding localhost:2701
 => #<Mongo::Client:0x24416640 cluster=localhost:27017>
 ```
 
-[Back To Top](#frequently-asked-questions-faqs---course-3-module-1)
+[Back To Top](#table-of-contents)
 
 -
 
-## Q: Hash Rocket Notation vs. JSON Notation
+### Q: Hash Rocket Notation vs. JSON Notation
 
 Is there any particular reason for choosing to use the `:symbol => "value"`` (Hash Rocket) notation
 or `symbol: "value"` (JSON) notation?
@@ -163,7 +161,7 @@ See also:
 * [Rails coding style conventions](http://guides.rubyonrails.org/contributing_to_ruby_on_rails.html#follow-the-coding-conventions)
 * [Is Hash Rocket deprecated?](http://stackoverflow.com/questions/10004158/is-hash-rocket-deprecated/10004344#10004344)
 
-[Back To Top](#frequently-asked-questions-faqs---course-3-module-1)
+[Back To Top](#table-of-contents)
 
 -
 
