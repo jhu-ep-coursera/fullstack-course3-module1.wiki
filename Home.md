@@ -15,11 +15,13 @@
 
 ### Q: The data directory not found or permission denied
 
-**A:** Creating the data directory `C:\data\db` (windows) or `/data/db` (linux)
+**A:** Create the data directory `C:\data\db` (windows) or `/data/db` (linux)
+
 In windows:
 ```
 C:\>mkdir -p C:\data\db
 ```
+
 In Linx or Mac, as `root` user:
 ```
 $ mkdir -p /data/db
@@ -67,7 +69,7 @@ What to do?
 
 **A:** In Linux, set the resource limit just before starting `mongod` with this:
 
-```
+```shell
 $ ulimit -n 1024
 $ mongod
 ```
@@ -126,9 +128,9 @@ NameError: uninitialized constant Mongo::Client
 
 First in the command shell ensure that you have installed the ruby gems by running:
 
-```
-      C:\>gem install mongo
-      C:\>gem install bson_ext
+```dos
+C:\>gem install mongo
+C:\>gem install bson_ext
 ```
 
 Now start irb and run the command:
