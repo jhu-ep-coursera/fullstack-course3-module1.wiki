@@ -11,6 +11,7 @@ If you have have a general question that is not specific to the Module 1 content
 - [Q: Error connecting to db server: no reachable servers](#q-error-connecting-to-db-server-no-reachable-servers)
 - [Q: NameError: uninitialized constant Mongo::Client](#q-nameerror-uninitialized-constant-mongoclient)
 - [Q: Hash Rocket Notation vs. JSON Notation](#q-hash-rocket-notation-vs-json-notation)
+- [Q: Submission is failing because of directory structure](#q-submission-is-failing-because-of-directory-structure)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -163,6 +164,21 @@ See also:
 * [GitHub Ruby Style Guide] (https://github.com/styleguide/ruby)
 * [Rails coding style conventions](http://guides.rubyonrails.org/contributing_to_ruby_on_rails.html#follow-the-coding-conventions)
 * [Is Hash Rocket deprecated?](http://stackoverflow.com/questions/10004158/is-hash-rocket-deprecated/10004344#10004344)
+
+### Q: Submission is failing because of directory structure
+
+I'm seeing the error:
+
+>Application not found in root directory of archive. This may be an invalid archive format or application scoped below an extra directory.
+
+How can I fix this?
+
+**A:** You need to fix the directory structure of your submission. The `Gemfile`, the app directory, etc. need to be in the root of your zip, not in a folder. Let's say your app, Gemfile, etc. are in the my_project directory. You can ensure your zip is structured correctly, you can run the following commands:
+
+    cd my_project
+    zip -r my_project.zip .
+
+In plain English, the `zip` command means zip the contents of my current directory (i.e. the `.`) recursively (the `-r`) and name it `my_project.zip`.
 
 [Back To Top](#table-of-contents)
 
