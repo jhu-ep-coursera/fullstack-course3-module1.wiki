@@ -188,8 +188,8 @@ I'm seeing a failing unit test where a value is expected to be not nil, but it i
 **A:** One of the things you can check is whether there's a mismatch with your hash keys.
 
 When implementing a method that takes a hash, be sure to account for the inputs being either string keys or symbol keys.
-* use to_s when you know you are going to compare to a String
-* use to_sym when you know you are going to compare to a symbol
+* use `to_s` when you know you are going to compare to a String
+* use `to_sym` when you know you are going to compare to a symbol
 
 Within Rails you can also:
 * use `stringify_keys`, `stringify_keys!`, `deep_stringify_keys`, and `deep_stringify_keys!` to convert all keys of a Hash to Strings to assure you that you are working with Strings.
