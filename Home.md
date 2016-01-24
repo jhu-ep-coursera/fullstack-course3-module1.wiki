@@ -12,6 +12,7 @@ If you have have a general question that is not specific to the Module 1 content
 - [Q: NameError: uninitialized constant Mongo::Client](#q-nameerror-uninitialized-constant-mongoclient)
 - [Q: Hash Rocket Notation vs. JSON Notation](#q-hash-rocket-notation-vs-json-notation)
 - [Q: Submission is failing because of directory structure](#q-submission-is-failing-because-of-directory-structure)
+- [Q: Unexpected nil error](#q-unexpected-nil-error)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -179,6 +180,22 @@ How can I fix this?
     zip -r my_project.zip .
 
 In plain English, the `zip` command means zip the contents of my current directory (i.e. the `.`) recursively (the `-r`) and name it `my_project.zip`.
+
+### Q: Unexpected nil error
+
+I'm seeing a failing unit test where a value is expected to be not nil, but it is nil. How can I fix this?
+
+**A:** One of the things you can check is whether there's a mismatch with your hash keys.
+
+When implementing a method that takes a hash, be sure to account for the inputs being either string keys or symbol keys.
+* use to_s when you know you are going to compare to a String
+* use to_sym when you know you are going to compare to a symbol
+
+Within Rails you can also:
+* use `stringify_keys`, `stringify_keys!`, `deep_stringify_keys`, and `deep_stringify_keys!` to convert all keys of a Hash to Strings to assure you that you are working with Strings.
+* use `symbolize_keys` and `symbolize_keys!`, `deep_symbolize_keys` and `deep_symbolize_keys!` to convert all keys of a Hash to Symbols to assure you are working with Symbols.
+
+This specifically was encountered during the `scaffold_spec.rb` tests for Course #3, Module 1, summative assignment when the `Racer.initalize()` method was written to process String keys and not Symbol keys for the input has. This resulted in capybara inserting an empty document into the database and the test unable to locate the document using a first_name and last_name search.
 
 [Back To Top](#table-of-contents)
 
