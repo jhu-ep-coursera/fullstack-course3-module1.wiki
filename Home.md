@@ -13,6 +13,7 @@ If you have have a general question that is not specific to the Module 1 content
 - [Q: Hash Rocket Notation vs. JSON Notation](#q-hash-rocket-notation-vs-json-notation)
 - [Q: Submission is failing because of directory structure](#q-submission-is-failing-because-of-directory-structure)
 - [Q: Unexpected nil error](#q-unexpected-nil-error)
+- [Q: Issue with Mongoid Database Connection](#q-issue-with-mongoid-database-connection)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -23,7 +24,7 @@ If you have have a general question that is not specific to the Module 1 content
 In windows:
 ```
 C:\>mkdir -p C:\data\db
-```
+``` C
 
 In Linx or Mac, as `root` user:
 ```
@@ -197,6 +198,17 @@ Within Rails you can also:
 
 This specifically was encountered during the `scaffold_spec.rb` tests for Course #3, Module 1, summative assignment when the `Racer.initalize()` method was written to process String keys and not Symbol keys for the input has. This resulted in capybara inserting an empty document into the database and the test unable to locate the document using a first_name and last_name search.
 
+### Q: Issue with Mongoid Database Connection
+
+I'm having issues with step #3 - configuring the Mongoid Database connection.
+
+**A:** Don't copy directory from the directions. The directions use backticks (`) instead of single quotes ('). Make sure you use
+
+    Mongoid.load!('./config/mongoid.yml')
+
+not
+
+    Mongoid.load!(’./config/mongoid.yml’)
 [Back To Top](#table-of-contents)
 
 -
