@@ -212,7 +212,7 @@ not
 
     Mongoid.load!(’./config/mongoid.yml’)
 
-### Q: How to Debug Rspec Tests
+### Q: How to Debug Rspec Test
 
 How can I get more information about my failing rspec test?
 
