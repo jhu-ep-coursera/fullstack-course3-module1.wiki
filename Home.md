@@ -14,6 +14,7 @@ If you have have a general question that is not specific to the Module 1 content
 - [Q: Submission is failing because of directory structure](#q-submission-is-failing-because-of-directory-structure)
 - [Q: Unexpected nil error](#q-unexpected-nil-error)
 - [Q: Issue with Mongoid Database Connection](#q-issue-with-mongoid-database-connection)
+- [Q: How to debug Ruby code](#q-how-to-debug-ruby-code)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -191,6 +192,7 @@ I'm seeing a failing unit test where a value is expected to be not nil, but it i
 When implementing a method that takes a hash, be sure to account for the inputs being either string keys or symbol keys.
 * use `to_s` when you know you are going to compare to a String
 * use `to_sym` when you know you are going to compare to a symbol
+* quit - terminate the ruby process
 
 Within Rails you can also:
 * use `stringify_keys`, `stringify_keys!`, `deep_stringify_keys`, and `deep_stringify_keys!` to convert all keys of a Hash to Strings to assure you that you are working with Strings.
@@ -209,7 +211,53 @@ I'm having issues with step #3 - configuring the Mongoid Database connection.
 not
 
     Mongoid.load!(’./config/mongoid.yml’)
+
+### Q: How to Debug Ruby Code
+
+How can I put breakpoints in my Ruby Code to help me debug problems?
+
+**A:** First add the `byebug` debugger to your `Gemfile`:
+
+    #Gemfile
+    group :development, :test do 
+      # Call 'byebug' anywhere in the code to stop execution and get a debugger console 
+      gem 'byebug' 
+    end
+
+Next, add `byebug` to your code where you wish to set a breakpoint:
+
+    #spec/crud_spec.rb
+    context "rq06" do
+      before :each do
+        byebug  #<<<<<< add this
+        db_rec = Racer.collection.find(number: 300).first
+        @id = db_rec[:_id].to_s
+        @racer = Racer.find(@id)
+      end
+    end
+
+Execute your test and the terminal should show a list of your code and a `byebug` prompt. You can find documentation on using `byebug` [here](https://github.com/deivid-rodriguez/byebug). [Here](https://vimeo.com/129370279) is a video demonstration of using `byebug`. As a quick reference, some of the most useful commands are:
+
+* list - show where I am if screen gets cluttered
+* var - list of variables (local, instance, etc.)
+* (variable name) - state of a specific variable
+* continue - step over function
+* step - step into function
+* (any valid Ruby command) - to do whatever you want like query the database
+* continue - to go to the next breakpoint or execute to end if no more breakpoints
+
+In the more interactive example below from `crud_spec.rb`, when we go to call `Racer.find`, we see that `@id` is a string. We can call `Racer.find()` ourselves to see if a result comes back or step into the call to see what went wrong.
+
+    156:             @id = db_rec[:_id].to_s=> 
+    ==>157:          @racer = Racer.find(@id)   
+    158:         end   
+    159:    
+    (byebug) @id"56a677d9e301d00d3f00012c"
+    (byebug) Racer.find(@id)#<Racer:0x007fa98400f110 @id="56a677d9e301d00d3f00012c", ... 
+    (byebug) Racer.collection.find(:_id=>BSON::ObjectId.from_string(@id)).first
+    {"_id"=>BSON::ObjectId('56a677d9e301d00d3f00012c'), "number"=>300, 
+    (byebug) continue
+
 [Back To Top](#table-of-contents)
 
 -
-
