@@ -14,7 +14,7 @@ If you have have a general question that is not specific to the Module 1 content
 - [Q: Submission is failing because of directory structure](#q-submission-is-failing-because-of-directory-structure)
 - [Q: Unexpected nil error](#q-unexpected-nil-error)
 - [Q: Issue with Mongoid Database Connection](#q-issue-with-mongoid-database-connection)
-- [Q: How to debug Ruby code](#q-how-to-debug-ruby-code)
+- [Q: How to debug rspec test](#q-how-to-debug-rspec-test)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -212,11 +212,11 @@ not
 
     Mongoid.load!(’./config/mongoid.yml’)
 
-### Q: How to Debug Ruby Code
+### Q: How to Debug Rspec Tests
 
-How can I put breakpoints in my Ruby Code to help me debug problems?
+How can I get more information about my failing rspec test?
 
-**A:** First add the `byebug` debugger to your `Gemfile`:
+**A:** Use the debugger. First add the `byebug` debugger to your `Gemfile`:
 
     #Gemfile
     group :development, :test do 
