@@ -15,6 +15,7 @@ If you have have a general question that is not specific to the Module 1 content
 - [Q: Unexpected nil error](#q-unexpected-nil-error)
 - [Q: Issue with Mongoid Database Connection](#q-issue-with-mongoid-database-connection)
 - [Q: How to debug rspec test](#q-how-to-debug-rspec-test)
+- [Q: Tests passing locally but not remotely](#q-why-are-tests-passing-locally-but-not-remotely)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -257,6 +258,34 @@ In the more interactive example below from `crud_spec.rb`, when we go to call `R
     (byebug) Racer.collection.find(:_id=>BSON::ObjectId.from_string(@id)).first
     {"_id"=>BSON::ObjectId('56a677d9e301d00d3f00012c'), "number"=>300, 
     (byebug) continue
+
+### Q: Why are tests passing locally but not remotely?
+
+My tests are passing locally but not remotely. How can I debug this?
+
+**A:** One thing you can check for is whether you're using correct Ruby naming conventions for your file names and class names. Class names should be "CamelCase" and file names should be "snake_case".
+
+For example, if you're getting the following error:
+
+> Racer implements a class method called mongo_client (FAILED - 1)
+
+> Racer implements a class method called collection to access collection racers (FAILED - 2)
+
+Check the case of your class filenames:
+
+    $ tree app/models/app/models/
+    |-- concerns
+    `-- Racer.rb
+
+FYI - tree is a unix utility used to visualize the directory structure that is not included on OS X by default. To install it, run `brew install tree`. If you're running Windows, you're on your own ;)
+
+Filenames must be in snake_case when submitted to the grader and to be compliant with Rails file naming conventions.
+
+    $ tree app/models/app/models/
+    |-- concerns
+    `-- racer.rb 
+
+[Here](https://github.com/styleguide/ruby) is a link to the Ruby style guide for reference.
 
 [Back To Top](#table-of-contents)
 
