@@ -242,7 +242,7 @@ Execute your test and the terminal should show a list of your code and a `byebug
 * list - show where I am if screen gets cluttered
 * var - list of variables (local, instance, etc.)
 * (variable name) - state of a specific variable
-* continue - step over function
+* next - step over function
 * step - step into function
 * (any valid Ruby command) - to do whatever you want like query the database
 * continue - to go to the next breakpoint or execute to end if no more breakpoints
