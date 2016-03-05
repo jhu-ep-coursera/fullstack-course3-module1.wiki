@@ -16,6 +16,7 @@ If you have have a general question that is not specific to the Module 1 content
 - [Q: Issue with Mongoid Database Connection](#q-issue-with-mongoid-database-connection)
 - [Q: How to debug rspec test](#q-how-to-debug-rspec-test)
 - [Q: Tests passing locally but not remotely](#q-why-are-tests-passing-locally-but-not-remotely)
+- [Q: How to Query an Array?](#q-how-to-query-an-array)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -286,6 +287,39 @@ Filenames must be in snake_case when submitted to the grader and to be compliant
     `-- racer.rb 
 
 [Here](https://github.com/styleguide/ruby) is a link to the Ruby style guide for reference.
+
+### Q: How to query an array?
+
+Examples in the video are about doing operations on single values of let's say, strings, or numbers. How do we go about querying an array field?
+
+For example, how can we apply `$lt` and `$gt` to match against the ":loc" field present in the example data set?
+
+**A:** 
+    
+    > Zip.collection.find.first
+    => {"_id"=>"99743", "city"=>"HEALY", "loc"=>[-149.011128, 63.917123], "pop"=>1058, "state"=>"AK"}
+    
+We can use the name of the array to match any value within the array
+
+    > Zip.collection.find(:loc=>-149.011128).first
+    => {"_id"=>"99743", "city"=>"HEALY", "loc"=>[-149.011128, 63.917123], "pop"=>1058, "state"=>"AK"}
+
+    > Zip.collection.find(:"loc"=>63.917123).first
+    => {"_id"=>"99743", "city"=>"HEALY", "loc"=>[-149.011128, 63.917123], "pop"=>1058, "state"=>"AK"}
+
+    > Zip.collection.find(:"loc"=>111).first
+    => nil
+
+That also means that we can use comparison operators as well and assume or the time being that our array represents a list of values of common type (e.g. zip codes) and not different fields as it currently does.
+
+    > Zip.collection.find(:"loc"=>{:$gt=>-150, :$lt=>-149}).first => {"_id"=>"99743", "city"=>"HEALY", "loc"=>[-149.011128, 63.917123], "pop"=>1058, "state"=>"AK"}
+
+If you wish to test specific elements of the array, you can add an array index to the key name.
+
+    > Zip.collection.find(:"loc.0"=>{:$gt=>-150, :$lt=>-149}).first
+    => {"_id"=>"99743", "city"=>"HEALY", "loc"=>[-149.011128, 63.917123], "pop"=>1058, "state"=>"AK"}
+    > Zip.collection.find(:"loc.1"=>{:$gt=>-150, :$lt=>-149}).first
+    => nil
 
 [Back To Top](#table-of-contents)
 
